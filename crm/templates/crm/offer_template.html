@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Коммерческое предложение</title>
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; margin: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .company { font-size: 24px; font-weight: bold; }
+        .title { font-size: 20px; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total { font-weight: bold; margin-top: 20px; text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="company">ООО «ДМ Консалтинг»</div>
+        <div>ИНН 1234567890 | г. Москва, ул. Тверская, д.12</div>
+    </div>
+    <div class="title">Коммерческое предложение</div>
+    <p><strong>Клиент:</strong> {{ deal.client.full_name }}</p>
+    <p><strong>Дата:</strong> {% now "d.m.Y" %}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Услуга</th>
+                <th>Количество</th>
+                <th>Цена (руб.)</th>
+                <th>Сумма (руб.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ds in deal.deal_services.all %}
+            <tr>
+                <td>{{ ds.service.name }}</td>
+                <td>{{ ds.quantity }}</td>
+                <td>{{ ds.unit_price|floatformat:2 }}</td>
+                <td>{{ ds.total_price|floatformat:2 }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Нет услуг</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="total">Итого: {{ deal.total_amount|floatformat:2 }} руб.</div>
+    <p>С уважением, команда ДМ Консалтинг</p>
+</body>
+</html>

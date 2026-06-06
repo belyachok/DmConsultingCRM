@@ -1,0 +1,8 @@
+venv/
+env/
+.env
+
+# Файлы Python
+__pycache__/
+*.pyc
+*.pyo

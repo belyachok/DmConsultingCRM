@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Сделка #{{ deal.id }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Сделка #{{ deal.id }}</h1>
+    <div>
+        <a href="{% url 'deal_edit' deal.id %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'generate_offer' deal.id %}" class="btn btn-success">Создать КП</a>
+        <a href="{% url 'deal_list' %}" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">Информация о сделке</div>
+            <div class="card-body">
+                <p><strong>Клиент:</strong> {{ deal.client.full_name }}</p>
+                <p><strong>Название:</strong> {{ deal.name|default:"—" }}</p>
+                <p><strong>Статус:</strong> <span style="background-color: { deal.status.color }; padding: 3px 8px; border-radius: 12px; color: white;">{{ deal.status.name }}</span></p>
+                <p><strong>Источник:</strong> {{ deal.source.name|default:"—" }}</p>
+                <p><strong>Ответственный:</strong> {{ deal.responsible_employee|default:"—" }}</p>
+                <p><strong>Дата создания:</strong> {{ deal.created_at|date:"d.m.Y H:i" }}</p>
+                <p><strong>Последнее изменение:</strong> {{ deal.updated_at|date:"d.m.Y H:i" }}</p>
+                <p><strong>Описание:</strong><br>{{ deal.description|linebreaks|default:"—" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">Услуги и суммы</div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead><tr><th>Услуга</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+                    <tbody>
+                        {% for ds in deal.deal_services.all %}
+                        <tr>
+                            <td>{{ ds.service.name }}</td>
+                            <td>{{ ds.quantity }}</td>
+                            <td>{{ ds.unit_price|floatformat:0 }}</td>
+                            <td>{{ ds.total_price|floatformat:0 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center">Услуги не добавлены</td></tr>
+                        {% endfor %}
+                        <tr class="table-active"><td colspan="3"><strong>ИТОГО</strong></td><td><strong>{{ deal.total_amount|floatformat:0 }}</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">Задачи</div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for task in tasks %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ task.title }}
+                        <span class="badge bg-secondary">{{ task.due_date|date:"d.m.Y H:i" }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">Нет задач</li>
+                    {% endfor %}
+                </ul>
+                <button class="btn btn-sm btn-outline-primary mt-2" onclick="alert('Форма добавления задачи – в разработке')">+ Добавить задачу</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Коммерческие предложения</div>
+            <div class="card-body">
+                {% for offer in offers %}
+                    <div>Версия {{ offer.version }} от {{ offer.created_at|date:"d.m.Y" }}
+                        {% if offer.file_path %}<a href="{{ offer.file_path.url }}" class="btn btn-sm btn-link">Скачать PDF</a>{% endif %}
+                    </div>
+                {% empty %}
+                    <div>Нет КП</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

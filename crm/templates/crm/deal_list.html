@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Список сделок{% endblock %}
+{% block content %}
+<h1>Сделки</h1>
+
+<!-- Форма фильтрации -->
+<form method="get" class="row g-3 mb-4">
+    <div class="col-auto">
+        <select name="status" class="form-select">
+            <option value="">Все статусы</option>
+            {% for status in statuses %}
+                <option value="{{ status.id }}" {% if request.GET.status == status.id|stringformat:'s' %}selected{% endif %}>
+                    {{ status.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="manager" class="form-select">
+            <option value="">Все менеджеры</option>
+            {% for manager in managers %}
+                <option value="{{ manager.id }}" {% if request.GET.manager == manager.id|stringformat:'s' %}selected{% endif %}>
+                    {{ manager }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Применить</button>
+        <a href="{% url 'deal_list' %}" class="btn btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Клиент</th>
+            <th>Название сделки</th>
+            <th>Статус</th>
+            <th>Ответственный</th>
+            <th>Сумма (руб.)</th>
+            <th>Дата создания</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for deal in deals %}
+        <tr>
+            <td>{{ deal.id }}</td>
+            <td><a href="{% url 'deal_detail' deal.id %}">{{ deal.client.short_name }}</a></td>
+            <td>{{ deal.name|default:"—" }}</td>
+            <td style="background-color: {{ deal.status.color }}; color: white;">{{ deal.status.name }}</td>
+            <td>{{ deal.responsible_employee|default:"—" }}</td>
+            <td>{{ deal.total_amount|floatformat:0 }}</td>
+            <td>{{ deal.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">Нет сделок</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

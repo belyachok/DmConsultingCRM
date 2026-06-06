@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Создание КП{% endblock %}
+{% block content %}
+<h1>Создание коммерческого предложения</h1>
+<p>Сделка: <strong>{{ deal.client.short_name }} — {{ deal.name }}</strong></p>
+<p>Сумма: {{ deal.total_amount|floatformat:0 }} руб.</p>
+<form method="post">
+    {% csrf_token %}
+    <p>Будет сгенерирован PDF‑файл на основе шаблона.</p>
+    <button type="submit" class="btn btn-success">Сформировать PDF и отправить</button>
+    <a href="{% url 'deal_detail' deal.id %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

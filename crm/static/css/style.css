@@ -1,0 +1,31 @@
+/* Общие стили */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container {
+    max-width: 1400px;
+}
+.card {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+/* Цветные бейджи статусов (если не задан цвет фона ячейки) */
+.badge-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.85rem;
+}
+/* Стили для форм */
+input, select, textarea {
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+}
+button, .btn {
+    border-radius: 6px;
+}

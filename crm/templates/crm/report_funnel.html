@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Воронка продаж{% endblock %}
+{% block header %}Воронка продаж{% endblock %}
+{% block content %}
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Менеджер</th>
+            {% for status in statuses %}
+                <th>{{ status.name }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in table_data %}
+        <tr>
+            <td>{{ row.manager }}</td>
+            {% for cell in row.statuses %}
+                <td>
+                    {{ cell.count }}<br>
+                    <small>{{ cell.amount|floatformat:0 }} руб.</small>
+                </td>
+            {% endfor %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ statuses|length|add:1 }}" class="text-center">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
